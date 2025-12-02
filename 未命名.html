@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>横琴澳门 学术探索游学项目</title>
+  <!-- 引入Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 引入Font Awesome -->
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <!-- 引入Google字体 -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  
+  <!-- 自定义配置 -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#1A365D',      // 学院蓝
+            cream: '#F8F5F0',     // 米白色
+            burgundy: '#8B0000',  // 酒红色
+            gold: '#D4AF37',      // 金色
+            gray: {
+              100: '#F5F5F5',
+              200: '#E5E5E5',
+              300: '#D4D4D4',
+              700: '#404040',
+              800: '#262626',
+              900: '#171717',
+            }
+          },
+          fontFamily: {
+            serif: ['Noto Serif SC', 'serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+          boxShadow: {
+            'vintage': '2px 2px 8px rgba(0, 0, 0, 0.1), 0 0 0 1px rgba(26, 54, 93, 0.1)',
+          }
+        },
+      }
+    }
+  </script>
+  
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .content-auto {
+        content-visibility: auto;
+      }
+      .text-shadow {
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+      }
+      .bg-blur {
+        backdrop-filter: blur(8px);
+      }
+      .border-pattern {
+        background-image: linear-gradient(to right, #1A365D 50%, transparent 50%);
+        background-size: 20px 1px;
+        background-repeat: repeat-x;
+      }
+    }
+  </style>
+</head>
+
+<body class="font-serif bg-cream text-gray-800">
+  <!-- 导航栏 -->
+  <nav id="navbar" class="fixed w-full top-0 z-50 transition-all duration-300 bg-cream/90 bg-blur border-b border-navy/10">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16 md:h-20">
+        <!-- Logo -->
+        <div class="flex items-center">
+          <div class="flex items-center justify-center w-10 h-10 rounded-full bg-navy text-cream mr-3">
+            <i class="fa fa-graduation-cap text-xl"></i>
+          </div>
+          <span class="text-lg md:text-xl font-bold text-navy">琴澳学术游学</span>
+        </div>
+        
+        <!-- 桌面导航 -->
+        <div class="hidden md:flex space-x-8">
+          <a href="#home" class="text-navy hover:text-burgundy transition-colors font-medium">首页</a>
+          <a href="#highlights" class="text-navy hover:text-burgundy transition-colors font-medium">项目亮点</a>
+          <a href="#programs" class="text-navy hover:text-burgundy transition-colors font-medium">核心项目</a>
+          <a href="#itinerary" class="text-navy hover:text-burgundy transition-colors font-medium">行程概览</a>
+          <a href="#contact" class="text-navy hover:text-burgundy transition-colors font-medium">报名咨询</a>
+        </div>
+        
+        <!-- 移动端菜单按钮 -->
+        <div class="md:hidden">
+          <button id="menuBtn" class="text-navy hover:text-burgundy focus:outline-none">
+            <i class="fa fa-bars text-xl"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- 移动端导航菜单 -->
+    <div id="mobileMenu" class="hidden md:hidden bg-cream border-t border-navy/10">
+      <div class="container mx-auto px-4 py-3 space-y-3">
+        <a href="#home" class="block text-navy hover:text-burgundy py-2 transition-colors font-medium">首页</a>
+        <a href="#highlights" class="block text-navy hover:text-burgundy py-2 transition-colors font-medium">项目亮点</a>
+        <a href="#programs" class="block text-navy hover:text-burgundy py-2 transition-colors font-medium">核心项目</a>
+        <a href="#itinerary" class="block text-navy hover:text-burgundy py-2 transition-colors font-medium">行程概览</a>
+        <a href="#contact" class="block text-navy hover:text-burgundy py-2 transition-colors font-medium">报名咨询</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 英雄区 -->
+  <section id="home" class="pt-24 md:pt-32 pb-16 md:pb-24 bg-gradient-to-b from-cream to-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row items-center">
+        <div class="lg:w-1/2 mb-10 lg:mb-0">
+          <div class="inline-block px-4 py-1 mb-4 border border-navy/20 rounded-full text-navy text-sm font-medium">
+            学术探索 · 产业实践 · 文化体验
+          </div>
+          <h1 class="text-[clamp(2rem,5vw,3.5rem)] font-bold text-navy leading-tight mb-6">
+            横琴澳门<br>
+            <span class="text-burgundy">深度游学之旅</span>
+          </h1>
+          <p class="text-lg md:text-xl text-gray-700 mb-8 max-w-lg">
+            走进澳门顶尖学府，探索新兴科技与中医药产业，体验国际级度假村服务管理，开启一场知行合一的学术探索之旅。
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4">
+            <a href="#contact" class="bg-navy hover:bg-navy/90 text-white font-medium py-3 px-8 rounded-md transition-all transform hover:scale-105 text-center">
+              立即报名
+            </a>
+            <a href="#itinerary" class="bg-transparent border border-navy text-navy hover:bg-navy/5 font-medium py-3 px-8 rounded-md transition-all text-center">
+              查看行程
+            </a>
+          </div>
+        </div>
+        <div class="lg:w-1/2 relative">
+          <div class="relative rounded-xl overflow-hidden shadow-xl transform rotate-1 hover:rotate-0 transition-transform duration-500">
+            <img src="https://picsum.photos/id/1031/800/600" alt="澳门游学实景" class="w-full h-auto">
+            <div class="absolute inset-0 bg-gradient-to-t from-navy/60 to-transparent flex items-end">
+              <p class="text-white p-6 text-shadow">探索澳门学术与产业的完美融合</p>
+            </div>
+          </div>
+          <div class="absolute -bottom-6 -left-6 bg-cream p-4 rounded-lg shadow-vintage transform -rotate-2 hidden md:block">
+            <div class="flex items-center">
+              <i class="fa fa-calendar-check-o text-navy text-xl mr-2"></i>
+              <span class="text-navy font-medium">5天4晚 沉浸式体验</span>
+            </div>
+          </div>
+          <div class="absolute -top-6 -right-6 bg-cream p-4 rounded-lg shadow-vintage transform rotate-2 hidden md:block">
+            <div class="flex items-center">
+              <i class="fa fa-users text-navy text-xl mr-2"></i>
+              <span class="text-navy font-medium">高校导师 全程指导</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 项目亮点 -->
+  <section id="highlights" class="py-16 md:py-24 bg-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold text-navy mb-4">项目亮点</h2>
+        <div class="w-24 h-1 bg-burgundy mx-auto mb-6"></div>
+        <p class="text-gray-700 max-w-2xl mx-auto">
+          融合学术交流、产业考察、文化体验于一体，打造全方位、深层次的游学体验
+        </p>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <!-- 亮点1 -->
+        <div class="bg-cream rounded-xl p-6 shadow-vintage hover:shadow-lg transition-shadow duration-300 transform hover:-translate-y-1">
+          <div class="w-14 h-14 rounded-full bg-navy/10 flex items-center justify-center mb-5">
+            <i class="fa fa-university text-navy text-2xl"></i>
+          </div>
+          <h3 class="text-xl font-bold text-navy mb-3">顶尖学府交流</h3>
+          <p class="text-gray-700">
+            走进澳门大学与澳门科技大学，与学术导师面对面交流，体验国际化教学环境
+          </p>
+        </div>
+        
+        <!-- 亮点2 -->
+        <div class="bg-cream rounded-xl p-6 shadow-vintage hover:shadow-lg transition-shadow duration-300 transform hover:-translate-y-1">
+          <div class="w-14 h-14 rounded-full bg-navy/10 flex items-center justify-center mb-5">
+            <i class="fa fa-flask text-navy text-2xl"></i>
+          </div>
+          <h3 class="text-xl font-bold text-navy mb-3">前沿产业探索</h3>
+          <p class="text-gray-700">
+            探访新兴科技产业园区与中医药产业基地，了解澳门产业升级与科技创新成果
+          </p>
+        </div>
+        
+        <!-- 亮点3 -->
+        <div class="bg-cream rounded-xl p-6 shadow-vintage hover:shadow-lg transition-shadow duration-300 transform hover:-translate-y-1">
+          <div class="w-14 h-14 rounded-full bg-navy/10 flex items-center justify-center mb-5">
+            <i class="fa fa-hotel text-navy text-2xl"></i>
+          </div>
+          <h3 class="text-xl font-bold text-navy mb-3">高端服务体验</h3>
+          <p class="text-gray-700">
+            参观澳门顶级度假村，学习国际一流的酒店管理与服务运营模式
+          </p>
+        </div>
+        
+        <!-- 亮点4 -->
+        <div class="bg-cream rounded-xl p-6 shadow-vintage hover:shadow-lg transition-shadow duration-300 transform hover:-translate-y-1">
+          <div class="w-14 h-14 rounded-full bg-navy/10 flex items-center justify-center mb-5">
+            <i class="fa fa-map-marker text-navy text-2xl"></i>
+          </div>
+          <h3 class="text-xl font-bold text-navy mb-3">琴澳联动体验</h3>
+          <p class="text-gray-700">
+            跨越横琴与澳门两地，感受粤港澳大湾区融合发展的独特魅力
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 核心项目 -->
+  <section id="programs" class="py-16 md:py-24 bg-gradient-to-b from-white to-cream">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold text-navy mb-4">核心参观项目</h2>
+        <div class="w-24 h-1 bg-burgundy mx-auto mb-6"></div>
+        <p class="text-gray-700 max-w-2xl mx-auto">
+          四大核心板块，全方位展现澳门的学术实力、产业活力与文化魅力
+        </p>
+      </div>
+      
+      <!-- 项目1：高级度假村 -->
+      <div class="flex flex-col lg:flex-row items-center mb-20 gap-10">
+        <div class="lg:w-1/2 rounded-xl overflow-hidden shadow-xl">
+          <img src="https://picsum.photos/id/1040/800/600" alt="澳门高级度假村" class="w-full h-auto transform hover:scale-105 transition-transform duration-700">
+        </div>
+        <div class="lg:w-1/2">
+          <div class="inline-block px-3 py-1 mb-4 border border-navy/20 rounded-full text-navy text-sm">
+            模块一：高端服务管理
+          </div>
+          <h3 class="text-2xl md:text-3xl font-bold text-navy mb-4">澳门高级度假村参访</h3>
+          <p class="text-gray-700 mb-6 text-lg">
+            深入澳门顶级度假村，探索国际一流的酒店管理模式、服务标准与运营体系，了解旅游休闲产业的创新发展。
+          </p>
+          <ul class="space-y-3 mb-8">
+            <li class="flex items-start">
+              <i class="fa fa-check-circle text-burgundy mt-1 mr-3"></i>
+              <span>参观度假村核心设施，了解高端酒店运营管理体系</span>
+            </li>
+            <li class="flex items-start">
+              <i class="fa fa-check-circle text-burgundy mt-1 mr-3"></i>
+              <span>与酒店管理层交流，学习客户服务与体验优化之道</span>
+            </li>
+            <li class="flex items-start">
+              <i class="fa fa-check-circle text-burgundy mt-1 mr-3"></i>
+              <span>了解旅游产业与文化创意的融合发展模式</span>
+            </li>
+          </ul>
+          <a href="#contact" class="inline-flex items-center text-navy hover:text-burgundy font-medium">
+            了解更多 <i class="fa fa-long-arrow-right ml-2"></i>
+          </a>
+        </div>
+      </div>
+      
+      <!-- 项目2：顶尖学府 -->
+      <div class="flex flex-col lg:flex-row-reverse items-center mb-20 gap-10">
+        <div class="lg:w-1/2 rounded-xl overflow-hidden shadow-xl">
+          <img src="https://picsum.photos/id/1002/800/600" alt="澳门顶尖学府" class="w-full h-auto transform hover:scale-105 transition-transform duration-700">
+        </div>
+        <div class="lg:w-1/2">
+          <div class="inline-block px-3 py-1 mb-4 border border-navy/20 rounded-full text-navy text-sm">
+            模块二：学术交流
+          </div>
+          <h3 class="text-2xl md:text-3xl font-bold text-navy mb-4">澳门大学 & 澳门科技大学</h3>
+          <p class="text-gray-700 mb-6 text-lg">
+            探访澳门两所顶尖高等学府，感受国际化的学术氛围，与知名教授、优秀学子深度交流，了解前沿科研成果。
+          </p>
+          <ul class="space-y-3 mb-8">
+            <li class="flex items-start">
+              <i class="fa fa-check-circle text-burgundy mt-1 mr-3"></i>
+              <span>参观大学校园、图书馆、实验室等核心设施</span>
+            </li>
+            <li class="flex items-start">
+              <i class="fa fa-check-circle text-burgundy mt-1 mr-3"></i>
+              <span>参与学术讲座，了解澳门高等教育发展与科研方向</span>
+            </li>
+            <li class="flex items-start">
+              <i class="fa fa-check-circle text-burgundy mt-1 mr-3"></i>
+              <span>与在校学生交流，分享学习经验与升学规划</span>
+            </li>
+          </ul>
+          <a href="#contact" class="inline-flex items-center text-navy hover:text-burgundy font-medium">
+            了解更多 <i class="fa fa-long-arrow-right ml-2"></i>
+          </a>
+        </div>
+      </div>
+      
+      <!-- 项目3：新兴科技产业 -->
+      <div class="flex flex-col lg:flex-row items-center mb-20 gap-10">
+        <div class="lg:w-1/2 rounded-xl overflow-hidden shadow-xl">
+          <img src="https://picsum.photos/id/180/800/600" alt="新兴科技产业" class="w-full h-auto transform hover:scale-105 transition-transform duration-700">
+        </div>
+        <div class="lg:w-1/2">
+          <div class="inline-block px-3 py-1 mb-4 border border-navy/20 rounded-full text-navy text-sm">
+            模块三：科技创新
+          </div>
+          <h3 class="text-2xl md:text-3xl font-bold text-navy mb-4">澳门新兴科技产业探索</h3>
+          <p class="text-gray-700 mb-6 text-lg">
+            走进澳门科技园区与创新企业，了解人工智能、大数据、金融科技等新兴产业的发展现状与未来趋势。
+          </p>
+          <ul class="space-y-3 mb-8">
+            <li class="flex items-start">
+              <i class="fa fa-check-circle text-burgundy mt-1 mr-3"></i>
+              <span>参观科技企业研发中心，了解前沿技术应用</span>
+            </li>
+            <li class="flex items-start">
+              <i class="fa fa-check-circle text-burgundy mt-1 mr-3"></i>
+              <span>与企业技术负责人交流，探讨科技创新与产业应用</span>
+            </li>
+            <li class="flex items-start">
+              <i class="fa fa-check-circle text-burgundy mt-1 mr-3"></i>
+              <span>了解澳门科技创新政策与创业扶持体系</span>
+            </li>
+          </ul>
+          <a href="#contact" class="inline-flex items-center text-navy hover:text-burgundy font-medium">
+            了解更多 <i class="fa fa-long-arrow-right ml-2"></i>
+          </a>
+        </div>
+      </div>
+      
+      <!-- 项目4：中医药产业 -->
+      <div class="flex flex-col lg:flex-row-reverse items-center gap-10">
+        <div class="lg:w-1/2 rounded-xl overflow-hidden shadow-xl">
+          <img src="https://picsum.photos/id/1080/800/600" alt="中医药产业" class="w-full h-auto transform hover:scale-105 transition-transform duration-700">
+        </div>
+        <div class="lg:w-1/2">
+          <div class="inline-block px-3 py-1 mb-4 border border-navy/20 rounded-full text-navy text-sm">
+            模块四：传统与现代融合
+          </div>
+          <h3 class="text-2xl md:text-3xl font-bold text-navy mb-4">澳门中医药产业考察</h3>
+          <p class="text-gray-700 mb-6 text-lg">
+            探访澳门中医药科技产业园，了解中医药现代化、国际化发展成果，感受传统医学与现代科技的完美融合。
+          </p>
+          <ul class="space-y-3 mb-8">
+            <li class="flex items-start">
+              <i class="fa fa-check-circle text-burgundy mt-1 mr-3"></i>
+              <span>参观中医药研发中心与生产基地，了解标准化生产流程</span>
+            </li>
+            <li class="flex items-start">
+              <i class="fa fa-check-circle text-burgundy mt-1 mr-3"></i>
+              <span>学习中医药国际化认证与市场推广经验</span>
+            </li>
+            <li class="flex items-start">
+              <i class="fa fa-check-circle text-burgundy mt-1 mr-3"></i>
+              <span>体验中医药健康养生项目，了解传统养生文化</span>
+            </li>
+          </ul>
+          <a href="#contact" class="inline-flex items-center text-navy hover:text-burgundy font-medium">
+            了解更多 <i class="fa fa-long-arrow-right ml-2"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 行程概览 -->
+  <section id="itinerary" class="py-16 md:py-24 bg-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold text-navy mb-4">行程概览</h2>
+        <div class="w-24 h-1 bg-burgundy mx-auto mb-6"></div>
+        <p class="text-gray-700 max-w-2xl mx-auto">
+          5天4晚沉浸式游学，合理安排学术交流、产业考察与文化体验
+        </p>
+      </div>
+      
+      <div class="relative">
+        <!-- 时间轴主线 -->
+        <div class="hidden md:block absolute left-1/2 top-0 bottom-0 w-1 bg-navy/10 transform -translate-x-1/2"></div>
+        
+        <!-- 行程天数 -->
+        <div class="space-y-16">
+          <!-- 第1天 -->
+          <div class="flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 md:pr-12 md:text-right mb-6 md:mb-0">
+              <div class="inline-block px-4 py-2 bg-navy text-white rounded-lg font-bold mb-3">
+                第1天：集合出发 · 抵达澳门
+              </div>
+              <ul class="space-y-2 text-gray-700">
+                <li class="flex items-center justify-end">
+                  <span>各地集合，乘坐指定交通工具前往澳门</span>
+                  <i class="fa fa-map-marker text-burgundy ml-2"></i>
+                </li>
+                <li class="flex items-center justify-end">
+                  <span>办理入住，欢迎晚宴，行程说明会</span>
+                  <i class="fa fa-hotel text-burgundy ml-2"></i>
+                </li>
+                <li class="flex items-center justify-end">
+                  <span>澳门城市夜景游览，感受澳门独特魅力</span>
+                  <i class="fa fa-moon-o text-burgundy ml-2"></i>
+                </li>
+              </ul>
+            </div>
+            
+            <div class="z-10 flex items-center justify-center w-10 h-10 rounded-full bg-navy text-white shadow-lg">
+              <span class="font-bold">1</span>
+            </div>
+            
+            <div class="md:w-1/2 md:pl-12 hidden md:block">
+              <div class="rounded-lg overflow-hidden shadow-md">
+                <img src="https://picsum.photos/id/1039/600/400" alt="澳门夜景" class="w-full h-48 object-cover">
+              </div>
+            </div>
+          </div>
+          
+          <!-- 第2天 -->
+          <div class="flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 md:pr-12 hidden md:block">
+              <div class="rounded-lg overflow-hidden shadow-md">
+                <img src="https://picsum.photos/id/1002/600/400" alt="澳门大学" class="w-full h-48 object-cover">
+              </div>
+            </div>
+            
+            <div class="z-10 flex items-center justify-center w-10 h-10 rounded-full bg-navy text-white shadow-lg">
+              <span class="font-bold">2</span>
+            </div>
+            
+            <div class="md:w-1/2 md:pl-12 mt-6 md:mt-0">
+              <div class="inline-block px-4 py-2 bg-navy text-white rounded-lg font-bold mb-3">
+                第2天：顶尖学府 · 学术交流
+              </div>
+              <ul class="space-y-2 text-gray-700">
+                <li class="flex items-center">
+                  <i class="fa fa-university text-burgundy mr-2"></i>
+                  <span>澳门大学参访，校园游览，学术讲座</span>
+                </li>
+                <li class="flex items-center">
+                  <i class="fa fa-comments-o text-burgundy mr-2"></i>
+                  <span>与澳门大学教授、学生座谈交流</span>
+                </li>
+                <li class="flex items-center">
+                  <i class="fa fa-graduation-cap text-burgundy mr-2"></i>
+                  <span>澳门科技大学参访，科研实验室参观</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+          
+          <!-- 第3天 -->
+          <div class="flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 md:pr-12 md:text-right mb-6 md:mb-0">
+              <div class="inline-block px-4 py-2 bg-navy text-white rounded-lg font-bold mb-3">
+                第3天：产业探索 · 科技与中医药
+              </div>
+              <ul class="space-y-2 text-gray-700">
+                <li class="flex items-center justify-end">
+                  <span>澳门新兴科技产业园参访，了解科技创新成果</span>
+                  <i class="fa fa-microchip text-burgundy ml-2"></i>
+                </li>
+                <li class="flex items-center justify-end">
+                  <span>中医药科技产业园考察，体验传统医学魅力</span>
+                  <i class="fa fa-leaf text-burgundy ml-2"></i>
+                </li>
+                <li class="flex items-center justify-end">
+                  <span>产业专家分享会，探讨行业发展趋势</span>
+                  <i class="fa fa-line-chart text-burgundy ml-2"></i>
+                </li>
+              </ul>
+            </div>
+            
+            <div class="z-10 flex items-center justify-center w-10 h-10 rounded-full bg-navy text-white shadow-lg">
+              <span class="font-bold">3</span>
+            </div>
+            
+            <div class="md:w-1/2 md:pl-12 hidden md:block">
+              <div class="rounded-lg overflow-hidden shadow-md">
+                <img src="https://picsum.photos/id/180/600/400" alt="科技产业园" class="w-full h-48 object-cover">
+              </div>
+            </div>
+          </div>
+          
+          <!-- 第4天 -->
+          <div class="flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 md:pr-12 hidden md:block">
+              <div class="rounded-lg overflow-hidden shadow-md">
+                <img src="https://picsum.photos/id/1040/600/400" alt="高级度假村" class="w-full h-48 object-cover">
+              </div>
+            </div>
+            
+            <div class="z-10 flex items-center justify-center w-10 h-10 rounded-full bg-navy text-white shadow-lg">
+              <span class="font-bold">4</span>
+            </div>
+            
+            <div class="md:w-1/2 md:pl-12 mt-6 md:mt-0">
+              <div class="inline-block px-4 py-2 bg-navy text-white rounded-lg font-bold mb-3">
+                第4天：高端服务 · 横琴探索
+              </div>
+              <ul class="space-y-2 text-gray-700">
+                <li class="flex items-center">
+                  <i class="fa fa-hotel text-burgundy mr-2"></i>
+                  <span>澳门高级度假村参访，酒店管理模式学习</span>
+                </li>
+                <li class="flex items-center">
+                  <i class="fa fa-exchange text-burgundy mr-2"></i>
+                  <span>前往横琴新区，了解粤港澳大湾区建设</span>
+                </li>
+                <li class="flex items-center">
+                  <i class="fa fa-cutlery text-burgundy mr-2"></i>
+                  <span>结业晚宴，分享游学心得与收获</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+          
+          <!-- 第5天 -->
+          <div class="flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 md:pr-12 md:text-right mb-6 md:mb-0">
+              <div class="inline-block px-4 py-2 bg-navy text-white rounded-lg font-bold mb-3">
+                第5天：文化体验 · 返程归家
+              </div>
+              <ul class="space-y-2 text-gray-700">
+                <li class="flex items-center justify-end">
+                  <span>澳门历史文化景点游览，感受中西文化融合</span>
+                  <i class="fa fa-history text-burgundy ml-2"></i>
+                </li>
+                <li class="flex items-center justify-end">
+                  <span>颁发结业证书，合影留念</span>
+                  <i class="fa fa-certificate text-burgundy ml-2"></i>
+                </li>
+                <li class="flex items-center justify-end">
+                  <span>集合返程，结束愉快的游学之旅</span>
+                  <i class="fa fa-plane text-burgundy ml-2"></i>
+                </li>
+              </ul>
+            </div>
+            
+            <div class="z-10 flex items-center justify-center w-10 h-10 rounded-full bg-navy text-white shadow-lg">
+              <span class="font-bold">5</span>
+            </div>
+            
+            <div class="md:w-1/2 md:pl-12 hidden md:block">
+              <div class="rounded-lg overflow-hidden shadow-md">
+                <img src="https://picsum.photos/id/1036/600/400" alt="澳门文化景点" class="w-full h-48 object-cover">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="mt-12 text-center">
+        <p class="text-gray-700 mb-6">
+          注：以上行程为参考，具体安排可能根据实际情况调整，主办方保留最终解释权
+        </p>
+        <a href="#contact" class="inline-block bg-navy hover:bg-navy/90 text-white font-medium py-3 px-8 rounded-md transition-all transform hover:scale-105">
+          预约定制专属行程
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 报名咨询 -->
+  <section id="contact" class="py-16 md:py-24 bg-navy text-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold mb-4">报名咨询</h2>
+        <div class="w-24 h-1 bg-gold mx-auto mb-6"></div>
+        <p class="max-w-2xl mx-auto opacity-90">
+          填写下方表单，我们的顾问将尽快与您联系，为您提供详细的游学咨询与报名服务
+        </p>
+      </div>
+      
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+        <div class="bg-white/10 rounded-xl p-8 backdrop-blur-sm border border-white/20">
+          <h3 class="text-2xl font-bold mb-6 text-gold">填写报名信息</h3>
+          <form class="space-y-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <label for="name" class="block text-sm font-medium mb-2 opacity-90">姓名</label>
+                <input type="text" id="name" class="w-full px-4 py-3 rounded-md bg-white/10 border border-white/30 focus:outline-none focus:ring-2 focus:ring-gold text-white placeholder-white/50" placeholder="请输入您的姓名">
+              </div>
+              <div>
+                <label for="phone" class="block text-sm font-medium mb-2 opacity-90">电话</label>
+                <input type="tel" id="phone" class="w-full px-4 py-3 rounded-md bg-white/10 border border-white/30 focus:outline-none focus:ring-2 focus:ring-gold text-white placeholder-white/50" placeholder="请输入您的联系电话">
+              </div>
+            </div>
+            
+            <div>
+              <label for="email" class="block text-sm font-medium mb-2 opacity-90">邮箱</label>
+              <input type="email" id="email" class="w-full px-4 py-3 rounded-md bg-white/10 border border-white/30 focus:outline-none focus:ring-2 focus:ring-gold text-white placeholder-white/50" placeholder="请输入您的电子邮箱">
+            </div>
+            
+            <div>
+              <label for="organization" class="block text-sm font-medium mb-2 opacity-90">所属单位/学校</label>
+              <input type="text" id="organization" class="w-full px-4 py-3 rounded-md bg-white/10 border border-white/30 focus:outline-none focus:ring-2 focus:ring-gold text-white placeholder-white/50" placeholder="请输入您的单位或学校名称">
+            </div>
+            
+            <div>
+              <label for="interest" class="block text-sm font-medium mb-2 opacity-90">感兴趣的模块（可多选）</label>
+              <div class="grid grid-cols-2 gap-3">
+                <label class="flex items-center">
+                  <input type="checkbox" class="mr-2 text-gold focus:ring-gold">
+                  <span>高级度假村参访</span>
+                </label>
+                <label class="flex items-center">
+                  <input type="checkbox" class="mr-2 text-gold focus:ring-gold">
+                  <span>顶尖学府交流</span>
+                </label>
+                <label class="flex items-center">
+                  <input type="checkbox" class="mr-2 text-gold focus:ring-gold">
+                  <span>新兴科技产业</span>
+                </label>
+                <label class="flex items-center">
+                  <input type="checkbox" class="mr-2 text-gold focus:ring-gold">
+                  <span>中医药产业</span>
+                </label>
+              </div>
+            </div>
+            
+            <div>
+              <label for="message" class="block text-sm font-medium mb-2 opacity-90">留言（可选）</label>
+              <textarea id="message" rows="4" class="w-full px-4 py-3 rounded-md bg-white/10 border border-white/30 focus:outline-none focus:ring-2 focus:ring-gold text-white placeholder-white/50" placeholder="请输入您的疑问或特殊需求"></textarea>
+            </div>
+            
+            <button type="submit" class="w-full bg-gold hover:bg-gold/90 text-navy font-bold py-3 px-6 rounded-md transition-all transform hover:scale-105">
+              提交报名咨询
+            </button>
+          </form>
+        </div>
+        
+        <div class="flex flex-col justify-between">
+          <div>
+            <h3 class="text-2xl font-bold mb-6 text-gold">联系方式</h3>
+            <div class="space-y-6">
+              <div class="flex items-start">
+                <div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center mr-4">
+                  <i class="fa fa-phone text-gold text-xl"></i>
+                </div>
+                <div>
+                  <h4 class="text-lg font-medium mb-1">咨询电话</h4>
+                  <p class="opacity-90">400-123-4567</p>
+                  <p class="opacity-90">020-12345678</p>
+                </div>
+              </div>
+              
+              <div class="flex items-start">
+                <div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center mr-4">
+                  <i class="fa fa-envelope text-gold text-xl"></i>
+                </div>
+                <div>
+                  <h4 class="text-lg font-medium mb-1">电子邮箱</h4>
+                  <p class="opacity-90">study@macau-tour.com</p>
+                </div>
+              </div>
+              
+              <div class="flex items-start">
+                <div class="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center mr-4">
+                  <i class="fa fa-weixin text-gold text-xl"></i>
+                </div>
+                <div>
+                  <h4 class="text-lg font-medium mb-1">微信咨询</h4>
+                  <p class="opacity-90">macau-study-tour</p>
+                  <div class="mt-2 w-32 h-32 bg-white p-1 rounded-md">
+                    <img src="https://picsum.photos/id/1/128/128" alt="微信二维码" class="w-full h-full object-cover">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="mt-10 bg-white/10 rounded-xl p-6 backdrop-blur-sm border border-white/20">
+            <h3 class="text-xl font-bold mb-4 text-gold">常见问题</h3>
+            <div class="space-y-4">
+              <div>
+                <button class="flex justify-between items-center w-full text-left" onclick="toggleFaq(this)">
+                  <span>游学项目适合哪些人群参加？</span>
+                  <i class="fa fa-chevron-down transition-transform"></i>
+                </button>
+                <div class="hidden mt-2 pl-4 opacity-90">
+                  本项目适合高校学生、研究人员、企业管理人员、教育工作者等对澳门学术、产业、文化感兴趣的人士参加。
+                </div>
+              </div>
+              <div>
+                <button class="flex justify-between items-center w-full text-left" onclick="toggleFaq(this)">
+                  <span>报名后如何确认名额？需要缴纳定金吗？</span>
+                  <i class="fa fa-chevron-down transition-transform"></i>
+                </button>
+                <div class="hidden mt-2 pl-4 opacity-90">
+                  提交报名信息后，我们的顾问将在1-2个工作日内与您联系，确认报名信息并告知缴费方式。为确保名额，需缴纳一定金额的定金，定金将在成团后转为团费。
+                </div>
+              </div>
+              <div>
+                <button class="flex justify-between items-center w-full text-left" onclick="toggleFaq(this)">
+                  <span>游学费用包含哪些项目？</span>
+                  <i class="fa fa-chevron-down transition-transform"></i>
+                </button>
+                <div class="hidden mt-2 pl-4 opacity-90">
+                  费用包含住宿、餐饮、交通、门票、讲座、导游、保险等费用，不包含往返澳门的大交通费用及个人消费。
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 页脚 -->
+  <footer class="bg-gray-900 text-white py-12">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div>
+          <div class="flex items-center mb-6">
+            <div class="flex items-center justify-center w-10 h-10 rounded-full bg-gold text-navy mr-3">
+              <i class="fa fa-graduation-cap text-xl"></i>
+            </div>
+            <span class="text-xl font-bold">琴澳学术游学</span>
+          </div>
+          <p class="text-gray-400 mb-6">
+            专注于横琴澳门地区的学术交流与产业考察，打造高品质的游学体验。
+          </p>
+          <div class="flex space-x-4">
+            <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-gold hover:text-navy transition-colors">
+              <i class="fa fa-weibo"></i>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-gold hover:text-navy transition-colors">
+              <i class="fa fa-weixin"></i>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-gold hover:text-navy transition-colors">
+              <i class="fa fa-instagram"></i>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-gold hover:text-navy transition-colors">
+              <i class="fa fa-youtube-play"></i>
+            </a>
+          </div>
+        </div>
+        
+        <div>
+          <h4 class="text-lg font-bold mb-6 border-b border-gray-800 pb-2">快速链接</h4>
+          <ul class="space-y-3">
+            <li><a href="#home" class="text-gray-400 hover:text-gold transition-colors">首页</a></li>
+            <li><a href="#highlights" class="text-gray-400 hover:text-gold transition-colors">项目亮点</a></li>
+            <li><a href="#programs" class="text-gray-400 hover:text-gold transition-colors">核心项目</a></li>
+            <li><a href="#itinerary" class="text-gray-400 hover:text-gold transition-colors">行程概览</a></li>
+            <li><a href="#contact" class="text-gray-400 hover:text-gold transition-colors">报名咨询</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 class="text-lg font-bold mb-6 border-b border-gray-800 pb-2">相关资源</h4>
+          <ul class="space-y-3">
+            <li><a href="#" class="text-gray-400 hover:text-gold transition-colors">澳门大学官网</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-gold transition-colors">澳门科技大学官网</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-gold transition-colors">澳门旅游局</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-gold transition-colors">横琴新区官网</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-gold transition-colors">游学常见问题</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 class="text-lg font-bold mb-6 border-b border-gray-800 pb-2">订阅通讯</h4>
+          <p class="text-gray-400 mb-4">
+            订阅我们的通讯，及时获取最新的游学信息与优惠活动
+          </p>
+          <form class="mb-4">
+            <div class="flex">
+              <input type="email" placeholder="您的电子邮箱" class="px-4 py-2 rounded-l-md bg-gray-800 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-gold text-white w-full">
+              <button type="submit" class="bg-gold hover:bg-gold/90 text-navy font-bold px-4 rounded-r-md transition-colors">
+                订阅
+              </button>
+            </div>
+          </form>
+          <p class="text-gray-500 text-sm">
+            我们尊重您的隐私，不会向第三方分享您的信息
+          </p>
+        </div>
+      </div>
+      
+      <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-500 text-sm">
+        <p>© 2025 琴澳学术游学 版权所有 | 粤ICP备12345678号</p>
+        <p class="mt-2">本网站仅用于游学项目宣传，所有图片仅供参考</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 返回顶部按钮 -->
+  <button id="backToTop" class="fixed bottom-8 right-8 w-12 h-12 rounded-full bg-navy text-white shadow-lg flex items-center justify-center opacity-0 invisible transition-all duration-300 hover:bg-burgundy">
+    <i class="fa fa-arrow-up"></i>
+  </button>
+
+  <!-- JavaScript -->
+  <script>
+    // 移动端菜单切换
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+      menuBtn.innerHTML = mobileMenu.classList.contains('hidden') 
+        ? '<i class="fa fa-bars text-xl"></i>' 
+        : '<i class="fa fa-times text-xl"></i>';
+    });
+    
+    // 导航栏滚动效果
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add('shadow-md');
+        navbar.classList.remove('bg-cream/90');
+        navbar.classList.add('bg-cream');
+      } else {
+        navbar.classList.remove('shadow-md');
+        navbar.classList.add('bg-cream/90');
+        navbar.classList.remove('bg-cream');
+      }
+    });
+    
+    // 平滑滚动
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        
+        // 关闭移动端菜单
+        if (!mobileMenu.classList.contains('hidden')) {
+          mobileMenu.classList.add('hidden');
+          menuBtn.innerHTML = '<i class="fa fa-bars text-xl"></i>';
+        }
+        
+        const targetId = this.getAttribute('href');
+        const targetElement = document.querySelector(targetId);
+        
+        if (targetElement) {
+          window.scrollTo({
+            top: targetElement.offsetTop - 80,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+    
+    // 返回顶部按钮
+    const backToTopBtn = document.getElementById('backToTop');
+    
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 300) {
+        backToTopBtn.classList.remove('opacity-0', 'invisible');
+        backToTopBtn.classList.add('opacity-100', 'visible');
+      } else {
+        backToTopBtn.classList.add('opacity-0', 'invisible');
+        backToTopBtn.classList.remove('opacity-100', 'visible');
+      }
+    });
+    
+    backToTopBtn.addEventListener('click', () => {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    });
+    
+    // FAQ切换
+    function toggleFaq(button) {
+      const content = button.nextElementSibling;
+      const icon = button.querySelector('i');
+      
+      content.classList.toggle('hidden');
+      icon.classList.toggle('rotate-180');
+    }
+    
+    // 图片加载动画
+    document.addEventListener('DOMContentLoaded', () => {
+      const images = document.querySelectorAll('img');
+      images.forEach(img => {
+        img.classList.add('opacity-0', 'transition-opacity', 'duration-700');
+        img.onload = () => {
+          img.classList.remove('opacity-0');
+          img.classList.add('opacity-100');
+        };
+        // 触发加载
+        if (img.complete) {
+          img.classList.remove('opacity-0');
+          img.classList.add('opacity-100');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
